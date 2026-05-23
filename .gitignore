@@ -1,0 +1,15 @@
+# Keil 编译生成的中间产物
+Objects/
+Listings/
+
+# Keil 的工程配置文件和临时文件
+*.uvgui.*
+*.uvopt
+*.uvguix.*
+*.bak
+*.dep
+
+# --- 忽略 VS Code 插件配置和日志 ---
+.vscode/
+*.log
+*.lock
