@@ -91,14 +91,14 @@ void main()
 
                 case 4:
                     P2_0 = (AD1 > Threshold) ? 0 : 1;
-                    VOFA_SendAsync(AD1, AD2, AD3); 
+                    VOFA_Send(AD1, AD2, AD3); 
                     
                     channel_select = 0; 
                     break;
             }
         }
 
-        // 3. LCD ��Ƶ��ʾ (ʵʱ��Ƶ�ʺ�ռ�ձ�)
+        // 3. 定时更新 LCD 显示
         if(System_Ticks - last_lcd_time >= 300)
         {
             last_lcd_time = System_Ticks;

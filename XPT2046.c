@@ -13,7 +13,7 @@ unsigned int XPT2046_ReadAD(unsigned char Command)
     XPT2046_DCLK = 0;
     XPT2046_CS = 0;
 
-    // ·¢ËÍ¿ØÖÆ×Ö
+    // å‘é€ 8 ä½å‘½ä»¤
     for(i=0;i<8;i++)
     {
         XPT2046_DIN = Command & (0x80 >> i);
@@ -21,8 +21,7 @@ unsigned int XPT2046_ReadAD(unsigned char Command)
         XPT2046_DCLK = 1;
         XPT2046_DCLK = 0;
     }
-
-    // ¶ÁÈ¡12Î»Êı¾İ
+    // è¯»å–12ä½æ•°æ®
     for(i=0;i<12;i++)
     {
         AD1 <<= 1;
@@ -31,14 +30,13 @@ unsigned int XPT2046_ReadAD(unsigned char Command)
         XPT2046_DCLK = 0;
 
         if(XPT2046_DOUT)
-        {
+        { 
             AD1 |= 0x01;
         }
     }
 
     XPT2046_CS = 1;
 
-    // Ñ¹Ëõ³É8Î»
     AD1 >>= 4;
 
     return AD1;

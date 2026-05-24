@@ -10,29 +10,29 @@ bit VOFA_SendFlag = 0;
 
 void UART_Init(void)
 {
-    SCON = 0x50;        
+    SCON = 0x50;        // 8 ä½æ•°æ®
     TMOD &= 0x0F;
-    TMOD |= 0x20;       
+    TMOD |= 0x20;       // è®¾ç½® Timer1 ä¸ºæ¨¡å¼ 2 (8 ä½è‡ªåŠ¨é‡è½½)
     PCON &= 0x7F;       
     TH1 = 0xFD;         
-    TL1 = 0xFD;
+    TL1 = 0xFD;         // 9600 æ³¢ç‰¹ç‡
     TR1 = 1;
     ES = 1;
     EA = 1;
 }
 
-void VOFA_SendAsync(unsigned int ad1, unsigned int ad2, unsigned int ad3)
+void VOFA_Send(unsigned int ad1, unsigned int ad2, unsigned int ad3)
 {
     unsigned char *p;
     float f1, f2, f3;
     
-    if(VOFA_SendFlag) return; 
+    if(VOFA_SendFlag) return; // å¦‚æœæ­£åœ¨å‘é€ï¼Œç›´æ¥è¿”å›ï¼Œé¿å…æ•°æ®å†²çª
 
     f1 = (float)ad1;
     f2 = (float)ad2;
     f3 = (float)ad3;
 
-    // ´ó¶Ë×ªĞ¡¶Ë£¨ÄãÔ­±¾µÄÕâ²¿·Ö×Ö½ÚĞò×ª»»·Ç³£ÕıÈ·£¬ÊÊºÏKeil C51µÄ»·¾³£©
+    // å°† float è½¬æ¢ä¸ºå­—èŠ‚æ•°ç»„ï¼ŒæŒ‰ç…§ IEEE 754 æ ¼å¼å­˜å‚¨åœ¨ VOFA_Buf ä¸­
     p = (unsigned char*)&f1;
     VOFA_Buf[0]=*(p+3); VOFA_Buf[1]=*(p+2); VOFA_Buf[2]=*(p+1); VOFA_Buf[3]=*p;
 
@@ -42,7 +42,7 @@ void VOFA_SendAsync(unsigned int ad1, unsigned int ad2, unsigned int ad3)
     p = (unsigned char*)&f3;
     VOFA_Buf[8]=*(p+3); VOFA_Buf[9]=*(p+2); VOFA_Buf[10]=*(p+1); VOFA_Buf[11]=*p;
 
-    // ¡¾¹Ø¼üĞŞ¸´¡¿£º×·¼Ó VOFA FireWater Ğ­Òé±ê×¼Ö¡Î² (0x00 0x00 0x80 0x7F)
+    // å¸§å°¾
     VOFA_Buf[12] = 0x00;
     VOFA_Buf[13] = 0x00;
     VOFA_Buf[14] = 0x80;
@@ -64,15 +64,14 @@ void UART_Routine() interrupt 4
         RI = 0;
         Res = SBUF;
         
-        // ¡¾¹Ø¼üĞŞ¸´¡¿£ºÈç¹û main »¹Ã»´¦ÀíÍêÉÏÒ»ÌõÖ¸Áî(UART_RxFlag»¹ÊÇ1)£¬Ôò¶ªÆúĞÂÊı¾İ
-        // ·ÀÖ¹ strncmp ¹ı³ÌÖĞ»º³åÇø±»²¢·¢´Û¸Ä
+        // å¤„ç†æ¥æ”¶åˆ°çš„æ•°æ®ï¼Œç›´åˆ°é‡åˆ°æ¢è¡Œç¬¦æˆ–å›è½¦ç¬¦ï¼Œè¡¨ç¤ºä¸€æ¡å‘½ä»¤ç»“æŸ
         if(!UART_RxFlag) 
         {
             if(Res == '\n' || Res == '\r')
             {
                 UART_Buffer[UART_Index] = '\0';
                 UART_Index = 0;
-                UART_RxFlag = 1; // ÒÆ½»¸ø main ´¦Àí£¬´¦ÀíÍêÇ°ËøËÀ½ÓÊÕ
+                UART_RxFlag = 1; // 
             }
             else
             {
