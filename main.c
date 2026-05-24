@@ -6,22 +6,22 @@
 #include "XPT2046.h"  
 
 // -------------------------
-// È«¾Ö±äÁ¿¶¨Òå
+// È«ï¿½Ö±ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
 // -------------------------
 unsigned int xdata AD1 = 0, AD2 = 0, AD3 = 0;
 unsigned int xdata Threshold = 100;
-unsigned char xdata PWM_Duty = 50;  // Õ¼¿Õ±È (0~100)
-unsigned char xdata PWM_Freq = 1;   // ¡¾ÐÂÔö¡¿ÆµÂÊ (µ¥Î»: Hz, ·¶Î§ 1~10)
+unsigned char xdata PWM_Duty = 50;  // Õ¼ï¿½Õ±ï¿½ (0~100)
+unsigned char xdata PWM_Freq = 1;   // ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Æµï¿½ï¿½ (ï¿½ï¿½Î»: Hz, ï¿½ï¿½Î§ 1~10)
 
-// ÏµÍ³ºËÐÄÊ±¼ä´Á£¨1ms ´¥·¢Ò»´Î£©
+// ÏµÍ³ï¿½ï¿½ï¿½ï¿½Ê±ï¿½ï¿½ï¿½ï¿½ï¿½1ms ï¿½ï¿½ï¿½ï¿½Ò»ï¿½Î£ï¿½
 volatile unsigned long idata System_Ticks = 0;
 
 void Timer0_Init(void)
 {
     TMOD &= 0xF0; 
-    TMOD |= 0x01; // 16Î»¶¨Ê±Æ÷
+    TMOD |= 0x01; // 16Î»ï¿½ï¿½Ê±ï¿½ï¿½
     TL0 = 0x66;   
-    TH0 = 0xFC;   // ¾«×¼ 1ms ÖÐ¶Ï³õÖµ
+    TH0 = 0xFC;   // ï¿½ï¿½×¼ 1ms ï¿½Ð¶Ï³ï¿½Öµ
     TF0 = 0;      
     ET0 = 1;      
     TR0 = 1;      
@@ -34,7 +34,7 @@ void main()
     unsigned long last_lcd_time = 0;
     
     unsigned char channel_select = 0; 
-    unsigned char pwm_count = 0;      // ·¶Î§ 0~99
+    unsigned char pwm_count = 0;      // ï¿½ï¿½Î§ 0~99
 
     LCD_Init();
     UART_Init();
@@ -42,7 +42,7 @@ void main()
 
     while(1)
     {
-        // 1. ´®¿ÚÖ¸Áî½âÎö£¨ÐÂÔö Freq ÆµÂÊ½âÎö£©
+        // 1. ï¿½ï¿½ï¿½ï¿½Ö¸ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ Freq Æµï¿½Ê½ï¿½ï¿½ï¿½ï¿½ï¿½
         if(UART_RxFlag)
         {
             if(strncmp(UART_Buffer, "Threshold=", 10) == 0) 
@@ -56,9 +56,9 @@ void main()
             }
             else if(strncmp(UART_Buffer, "Freq=", 5) == 0)
             {
-                // ¡¾ºËÐÄÐÞ¸Ä¡¿£º½âÎöÆµÂÊÖ¸Áî
+                // ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Þ¸Ä¡ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Æµï¿½ï¿½Ö¸ï¿½ï¿½
                 PWM_Freq = atoi(&UART_Buffer[5]);
-                // ÊÜÊ±·Ö¸´ÓÃÏÞÖÆ£¬10ms×´Ì¬»ú×î¸ß½¨Òéµ÷µ½ 10Hz£¬·ñÔò²¨ÐÎµãÌ«ÉÙ»áÊ§Õæ
+                // ï¿½ï¿½Ê±ï¿½Ö¸ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Æ£ï¿½10ms×´Ì¬ï¿½ï¿½ï¿½ï¿½ß½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ 10Hzï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Îµï¿½Ì«ï¿½Ù»ï¿½Ê§ï¿½ï¿½
                 if(PWM_Freq > 10) PWM_Freq = 10; 
                 if(PWM_Freq < 1)  PWM_Freq = 1;
             }
@@ -66,7 +66,7 @@ void main()
             UART_RxFlag = 0;
         }
 
-        // 2. Ê±·Ö¸´ÓÃ¶àÍ¨µÀ²ÉÑùÈÎÎñ£¨Ã¿ 10ms ²½½øÒ»´Î£©
+        // 2. Ê±ï¿½Ö¸ï¿½ï¿½Ã¶ï¿½Í¨ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ã¿ 10ms ï¿½ï¿½ï¿½ï¿½Ò»ï¿½Î£ï¿½
         if(System_Ticks - last_sample_time >= 10)
         {
             last_sample_time = System_Ticks;
@@ -74,34 +74,38 @@ void main()
             switch(channel_select)
             {
                 case 0:
-                    // ¡¾ºËÐÄÐÞ¸Ä¡¿£ºÍ¨¹ýÆµÂÊ¸Ä±ä pwm_count µÄ×ÔÔö²½·¥
-                    // ×´Ì¬»úÃ¿ 40ms ²Å»á»Øµ½ case 0 Ò»´Î£¬ËùÒÔÃ¿´Î²½½øÖµÎª PWM_Freq * 4
+                    // ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Þ¸Ä¡ï¿½ï¿½ï¿½Í¨ï¿½ï¿½Æµï¿½Ê¸Ä±ï¿½ pwm_count ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
+                    // ×´Ì¬ï¿½ï¿½Ã¿ 40ms ï¿½Å»ï¿½Øµï¿½ case 0 Ò»ï¿½Î£ï¿½ï¿½ï¿½ï¿½ï¿½Ã¿ï¿½Î²ï¿½ï¿½ï¿½ÖµÎª PWM_Freq * 4
                     pwm_count += (PWM_Freq * 4);
                     if(pwm_count >= 100) pwm_count = 0; 
                     
-                    // ¶¯Ì¬±È½ÏÉú³É·½²¨
+                    // ï¿½ï¿½Ì¬ï¿½È½ï¿½ï¿½ï¿½ï¿½É·ï¿½ï¿½ï¿½
                     P1_0 = (pwm_count < PWM_Duty) ? 1 : 0; 
 
-                    // ²¶×½Òý½Å×´Ì¬Ó³Éäµ½²¨ÐÎ
-                    AD1 = (P1_0 == 1) ? 150 : 0; 
+                    // ï¿½ï¿½×½ï¿½ï¿½ï¿½ï¿½×´Ì¬Ó³ï¿½äµ½ï¿½ï¿½ï¿½ï¿½
+                   
                     
                     channel_select = 1; 
                     break;
-
-                case 1:
-                    AD2 = XPT2046_ReadAD(XPT2046_VBAT); 
+                case 1: // è´Ÿè´£â€œè¾“å…¥â€
+   
+                    AD1 = XPT2046_ReadAD(XPT2046_AUX); 
                     channel_select = 2;
                     break;
-
                 case 2:
-                    AD3 = XPT2046_ReadAD(XPT2046_AUX); 
+                    AD2 = XPT2046_ReadAD(XPT2046_VBAT); 
                     channel_select = 3;
                     break;
 
                 case 3:
+                    AD3 = XPT2046_ReadAD(XPT2046_XP); 
+                    channel_select = 4;
+                    break;
+
+                case 4:
                     P2_0 = (AD1 > Threshold) ? 0 : 1;
 
-                    // ´ò°ü·¢ËÍ
+                    // ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
                     VOFA_SendAsync(AD1, AD2, AD3); 
                     
                     channel_select = 0; 
@@ -109,23 +113,23 @@ void main()
             }
         }
 
-        // 3. LCD µÍÆµÏÔÊ¾ (ÊµÊ±¿´ÆµÂÊºÍÕ¼¿Õ±È)
+        // 3. LCD ï¿½ï¿½Æµï¿½ï¿½Ê¾ (ÊµÊ±ï¿½ï¿½Æµï¿½Êºï¿½Õ¼ï¿½Õ±ï¿½)
         if(System_Ticks - last_lcd_time >= 300)
         {
             last_lcd_time = System_Ticks;
             LCD_ShowString(1, 1, "AD:");
             LCD_ShowNum(1, 4, AD1, 3);
-            LCD_ShowString(1, 10, "FR:"); // ÊµÊ±ÏÔÊ¾µ±Ç°ÆµÂÊ
+            LCD_ShowString(1, 10, "FR:"); // ÊµÊ±ï¿½ï¿½Ê¾ï¿½ï¿½Ç°Æµï¿½ï¿½
             LCD_ShowNum(1, 13, PWM_Freq, 2);
             LCD_ShowString(2, 1, "TH:");
             LCD_ShowNum(2, 4, Threshold, 3);
-            LCD_ShowString(2, 10, "PW:"); // ÊµÊ±ÏÔÊ¾µ±Ç°Õ¼¿Õ±È
+            LCD_ShowString(2, 10, "PW:"); // ÊµÊ±ï¿½ï¿½Ê¾ï¿½ï¿½Ç°Õ¼ï¿½Õ±ï¿½
             LCD_ShowNum(2, 13, PWM_Duty, 3);
         }
     }
 }
 
-// ºËÐÄÊ±¼ä´ÁÖÐ¶Ï
+// ï¿½ï¿½ï¿½ï¿½Ê±ï¿½ï¿½ï¿½ï¿½Ð¶ï¿½
 void Timer0_Routine() interrupt 1
 {
     TL0 = 0x66; TH0 = 0xFC;
