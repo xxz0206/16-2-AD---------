@@ -75,13 +75,13 @@ void main()
                     channel_select = 1; 
                     break;
                 case 1:
-										AD1 = XPT2046_ReadAD(XPT2046_AUX);
-										AD2 = XPT2046_ReadAD(XPT2046_VBAT);
-										AD3 = XPT2046_ReadAD(XPT2046_XP);
-										P2_0 = (AD1 > Threshold) ? 0 : 1;
-										VOFA_Send(AD1, AD2, AD3);
-										channel_select = 0; 
-										break;
+					AD1 = XPT2046_ReadAD(XPT2046_AUX);
+					AD2 = XPT2046_ReadAD(XPT2046_VBAT);
+					AD3 = XPT2046_ReadAD(XPT2046_XP);
+					P2_0 = (AD1 > Threshold) ? 0 : 1;
+					VOFA_Send(AD1, AD2, AD3);
+					channel_select = 0; 
+					break;
             }
         }
 

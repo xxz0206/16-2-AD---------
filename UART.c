@@ -61,7 +61,7 @@ void UART_Routine() interrupt 4
     unsigned char Res;
     if(RI)
     {
-        RI = 0;
+        RI = 0;//重置标志位
         Res = SBUF;
         
         // 处理接收到的数据，直到遇到换行符或回车符，表示一条命令结束
