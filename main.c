@@ -56,7 +56,7 @@ void main()
                 if(PWM_Freq > 10) PWM_Freq = 10; 
                 if(PWM_Freq < 1)  PWM_Freq = 1;
             }
-            memset(UART_Buffer, 0, sizeof(UART_Buffer)); // 清空缓冲区
+            UART_Index=0;
             UART_RxFlag = 0;
         }
 
