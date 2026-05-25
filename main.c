@@ -68,33 +68,20 @@ void main()
             switch(channel_select)
             {
                 case 0:
-                    pwm_count += (PWM_Freq * 5);
+                    pwm_count += (PWM_Freq * 2);
                     if(pwm_count >= 100) pwm_count = 0; 
                     // 根据占空比控制 P1.0 输出
                     P1_0 = (pwm_count < PWM_Duty) ? 1 : 0; 
                     channel_select = 1; 
                     break;
-                case 1: // 负责“输入”
-   
-                    AD1 = XPT2046_ReadAD(XPT2046_AUX); 
-                    channel_select = 2;
-                    break;
-                case 2:
-                    AD2 = XPT2046_ReadAD(XPT2046_VBAT); 
-                    channel_select = 3;
-                    break;
-
-                case 3:
-                    AD3 = XPT2046_ReadAD(XPT2046_XP); 
-                    channel_select = 4;
-                    break;
-
-                case 4:
-                    P2_0 = (AD1 > Threshold) ? 0 : 1;
-                    VOFA_Send(AD1, AD2, AD3); 
-                    
-                    channel_select = 0; 
-                    break;
+                case 1:
+										AD1 = XPT2046_ReadAD(XPT2046_AUX);
+										AD2 = XPT2046_ReadAD(XPT2046_VBAT);
+										AD3 = XPT2046_ReadAD(XPT2046_XP);
+										P2_0 = (AD1 > Threshold) ? 0 : 1;
+										VOFA_Send(AD1, AD2, AD3);
+										channel_select = 0; 
+										break;
             }
         }
 
